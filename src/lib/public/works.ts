@@ -29,11 +29,29 @@ export type PublicWork = {
   images: string[];
 };
 
+export type PublicCategory = { slug: string; name: string };
+
 function chooseTranslation<T extends Translation>(translations: T[] | null | undefined, locale: Locale) {
   return translations?.find((item) => item.locale === locale)
     ?? translations?.find((item) => item.locale === "ru")
     ?? translations?.[0]
     ?? null;
+}
+
+export async function getActiveCategories(locale: Locale): Promise<PublicCategory[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("categories")
+    .select("slug, category_translations(locale, name)")
+    .eq("is_active", true)
+    .order("sort_order");
+  if (error) {
+    console.error("Atelier public categories could not be loaded", { code: error.code });
+    return [];
+  }
+  return ((data ?? []) as unknown as (CategoryRow & { slug: string })[]).map((category) => ({
+    slug: category.slug,
+    name: chooseTranslation(category.category_translations, locale)?.name ?? category.slug,
+  }));
 }
 
 function makeWork(version: VersionRow, locale: Locale, categories: CategoryRow[], team: TeamRow[], supabase: SupabaseClient): PublicWork | null {

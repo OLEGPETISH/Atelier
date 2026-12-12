@@ -149,7 +149,7 @@ async function HomeFeaturedWorks({ locale, t }: { locale: string; t: Awaited<Ret
 async function HomeServiceCards({ locale, t }: { locale: string; t: Awaited<ReturnType<typeof getTranslations>> }) {
   const supportedLocale = routing.locales.find((item) => item === locale) ?? routing.defaultLocale;
   const supabase = await createClient();
-  const { data } = await supabase.from("services").select("id, service_translations(locale, title, description)").eq("is_active", true).order("sort_order").limit(3);
+  const { data } = await supabase.from("services").select("id, service_translations(locale, title, description)").eq("is_active", true).order("sort_order").limit(30);
   const records = (data ?? []) as unknown as { id: string; service_translations: { locale: string; title: string; description: string }[] }[];
   if (records.length) return <div className="service-grid">{records.map((service, index) => {
     const translation = service.service_translations.find((row) => row.locale === supportedLocale)

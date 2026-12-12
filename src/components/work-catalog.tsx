@@ -18,7 +18,9 @@ type CatalogItem = {
   demo?: boolean;
 };
 
-export function WorkCatalog({ publishedWorks = [] }: { publishedWorks?: CatalogItem[] }) {
+type CategoryOption = { slug: string; name: string };
+
+export function WorkCatalog({ publishedWorks = [], categories = [] }: { publishedWorks?: CatalogItem[]; categories?: CategoryOption[] }) {
   const t = useTranslations("Home");
   const catalog = useTranslations("Catalog");
   const [activeCategory, setActiveCategory] = useState<string>("all");
@@ -35,7 +37,10 @@ export function WorkCatalog({ publishedWorks = [] }: { publishedWorks?: CatalogI
     demo: true,
   }));
   const works = publishedWorks.length ? publishedWorks : demoItems;
-  const categoryOptions = useMemo(() => [...new Map(works.map((work) => [work.categorySlug, { slug: work.categorySlug, name: work.demo ? catalog(`categories.${work.categorySlug}`) : work.categoryName }])).values()], [works, catalog]);
+  const categoryOptions = useMemo(() => categories.length
+    ? categories
+    : [...new Map(works.map((work) => [work.categorySlug, { slug: work.categorySlug, name: work.demo ? catalog(`categories.${work.categorySlug}`) : work.categoryName }])).values()],
+  [categories, works, catalog]);
 
   const visibleWorks = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase();

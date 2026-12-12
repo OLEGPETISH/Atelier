@@ -7,7 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Link } from "@/i18n/navigation";
 import { WorkCatalog } from "@/components/work-catalog";
-import { getPublishedWorks } from "@/lib/public/works";
+import { getActiveCategories, getPublishedWorks } from "@/lib/public/works";
 import { createClient } from "@/lib/supabase/server";
 import { getSiteContacts } from "@/lib/site-contacts";
 
@@ -141,7 +141,10 @@ async function PublicTeamList({ locale, copy, home }: { locale: (typeof routing.
 }
 
 async function PublishedWorkCatalog({ locale }: { locale: (typeof routing.locales)[number] }) {
-  const publishedWorks = await getPublishedWorks(locale);
+  const [publishedWorks, categories] = await Promise.all([
+    getPublishedWorks(locale),
+    getActiveCategories(locale),
+  ]);
   return <WorkCatalog publishedWorks={publishedWorks.map((work) => ({
     id: work.id,
     slug: work.slug,
@@ -149,7 +152,7 @@ async function PublishedWorkCatalog({ locale }: { locale: (typeof routing.locale
     categorySlug: work.categorySlug,
     categoryName: work.categoryName,
     image: work.images[0] ?? null,
-  }))} />;
+  }))} categories={categories} />;
 }
 
 export default function SectionPage(props: PageProps<"/[locale]/[section]">) {
