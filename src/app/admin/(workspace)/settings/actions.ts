@@ -9,7 +9,7 @@ const phone = z.string().trim().max(32).regex(/^[+\d\s().-]*$/, "Укажите 
 const schema = z.object({
   phone,
   whatsapp: z.string().trim().max(32).regex(/^\d*$/, "Для WhatsApp укажите цифры с кодом страны без плюса."),
-  telegram: z.string().trim().max(100).regex(/^(?:@?[a-zA-Z0-9_]{5,32}|https:\/\/t\.me\/[a-zA-Z0-9_]{5,32})?$/, "Введите имя Telegram или ссылку t.me."),
+  telegram: z.string().trim().max(100).regex(/^(?:@?[a-zA-Z0-9_]{5,32}|https:\/\/t\.me\/(?:[a-zA-Z0-9_]{5,32}|\+\d{5,20}))?$/, "Введите имя Telegram или ссылку t.me."),
   address: z.string().trim().max(300),
   hours: z.string().trim().max(300),
 });

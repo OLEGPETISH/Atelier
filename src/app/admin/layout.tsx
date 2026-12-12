@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "../globals.css";
 import "./admin.css";
+import { SITE_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = {
-  title: { default: "Панель Atelier", template: "%s · Atelier" },
+  title: { default: `Панель ${SITE_NAME}`, template: `%s · ${SITE_NAME}` },
   robots: { index: false, follow: false },
 };
 

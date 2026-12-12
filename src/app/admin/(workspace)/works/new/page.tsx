@@ -34,7 +34,7 @@ async function NewWorkContent({ searchParams }: { searchParams: Promise<{ work?:
       isCover: image.is_cover,
       url: signedImages?.find((item) => item.path === image.draft_path)?.signedUrl ?? null,
     }));
-    return <main className="admin-page"><Link className="admin-back-link" href="/admin/works"><ArrowLeft size={15} />К списку работ</Link><header className="admin-page-header"><div><p className="admin-eyebrow">ПОРТФОЛИО ATELIER</p><h1>Фотографии работы</h1><p>Добавьте снимки, которые увидят клиенты после проверки и публикации работы.</p></div></header>{params.translation === "ready" ? <p className="admin-inline-notice">Русский текст переведён на румынский и английский.</p> : params.translation === "pending" ? <p className="admin-inline-notice">Черновик сохранён. Автоперевод включится после добавления ключа Cloudflare Workers AI.</p> : null}{params.notice === "cover" && <p className="admin-inline-notice">Обложка работы обновлена.</p>}<WorkImageUploader workId={params.work} versionId={params.version} initialImages={imageCards} /></main>;
+    return <main className="admin-page"><Link className="admin-back-link" href="/admin/works"><ArrowLeft size={15} />К списку работ</Link><header className="admin-page-header"><div><p className="admin-eyebrow">ПОРТФОЛИО ATELIER BLOOM&CO</p><h1>Фотографии работы</h1><p>Добавьте снимки, которые увидят клиенты после проверки и публикации работы.</p></div></header>{params.translation === "ready" ? <p className="admin-inline-notice">Русский текст переведён на румынский и английский.</p> : params.translation === "pending" ? <p className="admin-inline-notice">Черновик сохранён. Автоперевод включится после добавления ключа Cloudflare Workers AI.</p> : null}{params.notice === "cover" && <p className="admin-inline-notice">Обложка работы обновлена.</p>}<WorkImageUploader workId={params.work} versionId={params.version} initialImages={imageCards} /></main>;
   }
   const { data: categories, error: categoriesError } = await supabase
     .from("categories").select("id, category_translations(locale, name)").eq("is_active", true).order("sort_order");
@@ -62,7 +62,7 @@ async function NewWorkContent({ searchParams }: { searchParams: Promise<{ work?:
   return (
     <main className="admin-page">
       <Link className="admin-back-link" href="/admin/works"><ArrowLeft size={15} />К списку работ</Link>
-      <header className="admin-page-header"><div><p className="admin-eyebrow">ПОРТФОЛИО ATELIER</p><h1>{initialValues ? "Исправить работу" : "Новая работа"}</h1><p>{isCloudflareTranslatorConfigured() ? "Введите описание на русском. После сохранения перевод на румынский и английский создастся автоматически." : "Введите описание на русском. Пока переводчик не настроен, в публичной версии будет показан русский текст."}</p></div></header>
+      <header className="admin-page-header"><div><p className="admin-eyebrow">ПОРТФОЛИО ATELIER BLOOM&CO</p><h1>{initialValues ? "Исправить работу" : "Новая работа"}</h1><p>{isCloudflareTranslatorConfigured() ? "Введите описание на русском. После сохранения перевод на румынский и английский создастся автоматически." : "Введите описание на русском. Пока переводчик не настроен, в публичной версии будет показан русский текст."}</p></div></header>
       {categoriesError && <p className="admin-inline-notice">Не удалось загрузить категории. Обновите страницу или проверьте подключение Supabase.</p>}
       <WorkDraftForm categories={categoryOptions} initialValues={initialValues} translatorConfigured={isCloudflareTranslatorConfigured()} />
     </main>

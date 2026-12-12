@@ -29,7 +29,7 @@ async function AdminDashboardContent() {
   return (
     <div className="admin-page">
       <header className="admin-page-header">
-        <div><p className="admin-eyebrow">ATELIER · ПАНЕЛЬ УПРАВЛЕНИЯ</p><h1>Добрый день.</h1><p>Здесь — последние обновления и состояние портфолио.</p></div>
+        <div><p className="admin-eyebrow">ATELIER BLOOM&CO · ПАНЕЛЬ УПРАВЛЕНИЯ</p><h1>Добрый день.</h1><p>Здесь — последние обновления и состояние портфолио.</p></div>
         <Link className="admin-primary-button" href="/admin/works"><Images size={16} />Открыть работы</Link>
       </header>
 
@@ -64,7 +64,7 @@ async function AdminDashboardContent() {
 
 export default function AdminDashboardPage() {
   return (
-    <Suspense fallback={<div aria-label="Загрузка обзора" className="admin-loading">Загружаем обзор Atelier…</div>}>
+    <Suspense fallback={<div aria-label="Загрузка обзора" className="admin-loading">Загружаем обзор Atelier Bloom&Co…</div>}>
       <AdminDashboardContent />
     </Suspense>
   );

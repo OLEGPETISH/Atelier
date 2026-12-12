@@ -1,6 +1,7 @@
 import { ArrowUpRight, Menu } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { SITE_NAME } from "@/lib/brand";
 import { LanguageSwitcher } from "./language-switcher";
 
 export async function SiteHeader() {
@@ -8,9 +9,9 @@ export async function SiteHeader() {
 
   return (
     <header className="site-header">
-      <Link aria-label="Atelier — главная" className="brand" href="/">
+      <Link aria-label={`${SITE_NAME} — главная`} className="brand" href="/">
         <span className="brand-mark" aria-hidden="true">A.</span>
-        <span className="brand-word">atelier</span>
+        <span className="brand-word">Atelier Bloom&amp;Co</span>
       </Link>
 
       <nav aria-label="Основная навигация" className="main-nav">

@@ -28,7 +28,7 @@ export function SignInForm({ configured }: { configured: boolean }) {
       )}
 
       <Button className="login-submit" disabled={!configured || pending} type="submit">
-        <span>{pending ? "Проверяем…" : "Войти в Atelier"}</span>
+        <span>{pending ? "Проверяем…" : "Войти в Atelier Bloom&Co"}</span>
         <ArrowRight size={17} aria-hidden="true" />
       </Button>
       <Link className="login-action-link" href="/admin/forgot-password">Забыли пароль или впервые входите?</Link>

@@ -33,7 +33,7 @@ async function AdminWorksContent({ searchParams }: PageProps<"/admin/works">) {
   return (
     <div className="admin-page">
       <header className="admin-page-header">
-        <div><p className="admin-eyebrow">ПОРТФОЛИО ATELIER</p><h1>Работы</h1><p>Черновики, отправленные версии и опубликованные проекты.</p></div>
+        <div><p className="admin-eyebrow">ПОРТФОЛИО ATELIER BLOOM&CO</p><h1>Работы</h1><p>Черновики, отправленные версии и опубликованные проекты.</p></div>
         <Link className="admin-primary-button" href="/admin/works/new"><span>+</span>Новая работа</Link>
       </header>
       {created === "1" && <p aria-live="polite" className="admin-inline-notice">Черновик сохранён. Он виден команде и пока не опубликован.</p>}

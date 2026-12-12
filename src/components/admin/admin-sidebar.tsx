@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import type { AdminProfile } from "@/lib/auth/require-profile";
 import { signOut } from "@/app/admin/login/actions";
+import { SITE_NAME } from "@/lib/brand";
 
 const navigation = [
   { href: "/admin/dashboard", label: "Обзор", icon: LayoutDashboard, adminOnly: false },
@@ -25,7 +26,7 @@ const navigation = [
 ];
 
 export function AdminSidebar({ profile }: { profile: AdminProfile }) {
-  const name = profile.full_name.trim() || "Пользователь Atelier";
+  const name = profile.full_name.trim() || `Пользователь ${SITE_NAME}`;
   const initials = name
     .split(/\s+/)
     .slice(0, 2)
@@ -34,7 +35,7 @@ export function AdminSidebar({ profile }: { profile: AdminProfile }) {
 
   return (
     <aside className="admin-sidebar">
-      <Link className="admin-logo" href="/admin/dashboard"><span>A.</span><b>atelier</b><small>STUDIO</small></Link>
+      <Link aria-label={`${SITE_NAME} — панель управления`} className="admin-logo" href="/admin/dashboard"><span>A.</span><b>{SITE_NAME}</b><small>STUDIO</small></Link>
       <p className="admin-nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</p>
       <nav aria-label="Навигация административной панели" className="admin-navigation">
         {navigation

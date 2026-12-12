@@ -4,7 +4,7 @@ import { requireActiveProfile } from "@/lib/auth/require-profile";
 import { AdminSidebar } from "@/components/admin/admin-sidebar";
 
 function WorkspaceLoading() {
-  return <div aria-label="Загружается панель Atelier" className="admin-loading"><span />Загрузка рабочего пространства…</div>;
+  return <div aria-label="Загружается панель Atelier Bloom&Co" className="admin-loading"><span />Загрузка рабочего пространства…</div>;
 }
 
 async function WorkspaceFrame({ children }: { children: ReactNode }) {

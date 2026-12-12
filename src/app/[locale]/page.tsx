@@ -12,6 +12,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getPublishedWorks } from "@/lib/public/works";
+import { getSiteContacts } from "@/lib/site-contacts";
 import { createClient } from "@/lib/supabase/server";
 
 const photos = {
@@ -64,15 +65,15 @@ export default async function HomePage({
             src={photos.hero}
           />
           <div className="hero-image-shade" />
-          <span className="hero-image-label">ATELIER · MADE WITH CARE</span>
+          <span className="hero-image-label">ATELIER BLOOM&amp;CO · MADE WITH CARE</span>
           <div className="hero-stamp" aria-hidden="true">
-            <span>ATELIER</span><span>✳</span><span>MADE WITH CARE</span>
+            <span>ATELIER BLOOM&amp;CO</span><span>✳</span><span>MADE WITH CARE</span>
           </div>
           <a className="scroll-note" href="#about"><ArrowDown size={14} />{t("scroll")}</a>
         </div>
       </section>
 
-      <div className="atelier-ribbon" aria-label="Atelier">
+      <div className="atelier-ribbon" aria-label="Atelier Bloom&Co">
         <span>MADE TO FEEL LIKE YOU</span><i>✳</i><span>MADE TO LAST</span><i>✳</i>
         <span>MADE WITH CARE</span><i>✳</i><span>MADE TO FEEL LIKE YOU</span>
       </div>
@@ -117,7 +118,7 @@ export default async function HomePage({
       <section className="quote-section content-width">
         <span className="quote-mark">“</span>
         <blockquote>{t("quote")}</blockquote>
-        <span className="quote-credit">ATELIER · MADE WITH CARE</span>
+        <span className="quote-credit">ATELIER BLOOM&amp;CO · MADE WITH CARE</span>
       </section>
 
       <section className="contact-section" id="contacts">
@@ -125,7 +126,7 @@ export default async function HomePage({
           <div><p className="eyebrow"><span />{t("contactEyebrow")}</p><h2>{t("contactTitle")}</h2></div>
           <Suspense fallback={<div className="contact-copy" aria-hidden="true" />}><HomeContactActions t={t} /></Suspense>
         </div>
-        <div className="contact-watermark" aria-hidden="true">atelier</div>
+        <div className="contact-watermark" aria-hidden="true">atelier bloom&amp;co</div>
       </section>
     </main>
   );
@@ -140,7 +141,7 @@ async function HomeFeaturedWorks({ locale, t }: { locale: string; t: Awaited<Ret
       { image: photos.workTwo, name: "workTwo", type: "workTwoType", slug: "second-life", cls: "work-card-short" },
       { image: photos.workThree, name: "workThree", type: "workThreeType", slug: "perfect-fit", cls: "work-card-tall" },
     ];
-    return <div className="works-grid">{demo.map((work, index) => <Link className={`work-card ${work.cls}`} href={`/works/${work.slug}`} key={work.slug}><div className="work-image-wrap"><Image alt={`Визуальный пример работы Atelier ${index + 1}`} className="work-image" fill sizes="(max-width: 800px) 90vw, 30vw" src={work.image} /><span className="concept-tag">{t("visualExample")}</span><span className="work-open"><ArrowUpRight size={18} /></span></div><div className="work-card-caption"><div><h3>{t(work.name)}</h3><span>{t(work.type)}</span></div><span>0{index + 1}</span></div></Link>)}</div>;
+    return <div className="works-grid">{demo.map((work, index) => <Link className={`work-card ${work.cls}`} href={`/works/${work.slug}`} key={work.slug}><div className="work-image-wrap"><Image alt={`Визуальный пример работы Atelier Bloom&Co ${index + 1}`} className="work-image" fill sizes="(max-width: 800px) 90vw, 30vw" src={work.image} /><span className="concept-tag">{t("visualExample")}</span><span className="work-open"><ArrowUpRight size={18} /></span></div><div className="work-card-caption"><div><h3>{t(work.name)}</h3><span>{t(work.type)}</span></div><span>0{index + 1}</span></div></Link>)}</div>;
   }
   return <div className="works-grid">{published.map((work, index) => <Link className={`work-card ${index === 1 ? "work-card-short" : "work-card-tall"}`} href={`/works/${work.slug}`} key={work.id}><div className="work-image-wrap">{work.images[0] && <Image alt={work.title} className="work-image" fill sizes="(max-width: 800px) 90vw, 30vw" src={work.images[0]} />}<span className="work-open"><ArrowUpRight size={18} /></span></div><div className="work-card-caption"><div><h3>{work.title}</h3><span>{work.categoryName}</span></div><span>0{index + 1}</span></div></Link>)}</div>;
 }
@@ -170,18 +171,17 @@ async function HomeTeamFeature({ locale, t }: { locale: string; t: Awaited<Retur
   const photo = data?.photo_path?.startsWith("https://") ? data.photo_path : data?.photo_path ? supabase.storage.from("atelier-team").getPublicUrl(data.photo_path).data.publicUrl : null;
   return <section className="team-section">
     <div className="team-photo-wrap"><Image alt={member?.name ?? "Иллюстрация мастерской и творческого процесса"} className="team-photo" fill sizes="(max-width: 800px) 100vw, 52vw" src={photo ?? photos.team} /><span className="team-photo-note">THE HANDS BEHIND THE WORK</span></div>
-    <div className="team-copy"><p className="eyebrow"><span />{t("teamEyebrow")}</p><h2>{member?.name ?? t("teamTitle")}</h2><p className="body-copy">{member?.description || t("teamBody")}</p><div className="team-signature"><span className="signature-mark">A.</span><span><b>Atelier</b><small>{member?.specialization || t("teamRole")}</small></span></div><Link className="underlined-link" href="/team">{t("teamLink")}<ArrowRight size={16} /></Link></div>
+    <div className="team-copy"><p className="eyebrow"><span />{t("teamEyebrow")}</p><h2>{member?.name ?? t("teamTitle")}</h2><p className="body-copy">{member?.description || t("teamBody")}</p><div className="team-signature"><span className="signature-mark">A.</span><span><b>Atelier Bloom&amp;Co</b><small>{member?.specialization || t("teamRole")}</small></span></div><Link className="underlined-link" href="/team">{t("teamLink")}<ArrowRight size={16} /></Link></div>
   </section>;
 }
 
 async function HomeContactActions({ t }: { t: Awaited<ReturnType<typeof getTranslations>> }) {
   const supabase = await createClient();
   const { data } = await supabase.from("site_settings").select("setting_value").eq("setting_key", "contacts").eq("is_public", true).maybeSingle();
-  const raw = data?.setting_value;
-  const contacts = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
-  const phone = typeof contacts.phone === "string" ? contacts.phone : "";
-  const whatsapp = typeof contacts.whatsapp === "string" ? contacts.whatsapp.replace(/\D/g, "") : "";
-  const address = typeof contacts.address === "string" ? contacts.address : "";
-  const hours = typeof contacts.hours === "string" ? contacts.hours : "";
+  const contacts = getSiteContacts(data?.setting_value);
+  const phone = contacts.phone;
+  const whatsapp = contacts.whatsapp.replace(/\D/g, "");
+  const address = contacts.address;
+  const hours = contacts.hours;
   return <div className="contact-copy"><p>{t("contactBody")}</p><Link className="button button-light" href="/contacts">{t("contactButton")}<ArrowUpRight size={16} /></Link><span className="contact-placeholder">{phone || (whatsapp ? `WhatsApp: ${whatsapp}` : "")} {address && `· ${address}`} {hours && `· ${hours}`}{!phone && !whatsapp && !address && !hours && `${t("address")} · ${t("hours")}`}</span></div>;
 }

@@ -9,6 +9,7 @@ import { Link } from "@/i18n/navigation";
 import { WorkCatalog } from "@/components/work-catalog";
 import { getPublishedWorks } from "@/lib/public/works";
 import { createClient } from "@/lib/supabase/server";
+import { getSiteContacts } from "@/lib/site-contacts";
 
 const sections = ["works", "services", "team", "contacts"] as const;
 export function generateStaticParams() {
@@ -33,7 +34,7 @@ async function SectionContent({
   return (
     <main className="subpage content-width">
       <div className="subpage-heading">
-        <p className="eyebrow"><span />ATELIER · {page.toUpperCase()}</p>
+        <p className="eyebrow"><span />ATELIER BLOOM&amp;CO · {page.toUpperCase()}</p>
         <h1>{copy(`${page}Title`)}</h1>
         <p>{copy(`${page}Text`)}</p>
       </div>
@@ -80,22 +81,23 @@ async function PublicServiceList({ locale, home }: { locale: (typeof routing.loc
 async function ContactDetails({ home, locale }: { home: Awaited<ReturnType<typeof getTranslations>>; locale: string }) {
   const supabase = await createClient();
   const { data } = await supabase.from("site_settings").select("setting_value").eq("setting_key", "contacts").eq("is_public", true).maybeSingle();
-  const raw = data?.setting_value;
-  const settings = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
-  const phoneValue = typeof settings.phone === "string" ? settings.phone : "";
+  const settings = getSiteContacts(data?.setting_value);
+  const phoneValue = settings.phone;
   const phoneHref = phoneValue.replace(/[^+\d]/g, "");
-  const whatsappValue = typeof settings.whatsapp === "string" ? settings.whatsapp.replace(/\D/g, "") : "";
-  const telegramValue = typeof settings.telegram === "string" ? settings.telegram.trim() : "";
+  const whatsappValue = settings.whatsapp.replace(/\D/g, "");
+  const telegramValue = settings.telegram.trim();
   const telegramHandle = telegramValue.replace(/^https:\/\/t\.me\//, "").replace(/^@/, "");
-  const address = typeof settings.address === "string" ? settings.address : "";
-  const hours = typeof settings.hours === "string" ? settings.hours : "";
+  const telegramHref = telegramValue.startsWith("https://t.me/") ? telegramValue : `https://t.me/${telegramHandle}`;
+  const telegramLabel = telegramHandle.startsWith("+") ? telegramHandle : `@${telegramHandle}`;
+  const address = settings.address;
+  const hours = settings.hours;
   const pending = await home("contactDataPending");
   return <div className="contact-page-card">
     <p>{await home("contactBody")}</p>
     <div className="contact-detail-grid">
       <div><Phone size={19} /><span>{await home("contactPhone")}</span>{phoneHref ? <a href={`tel:${phoneHref}`}>{phoneValue}</a> : <small>{pending}</small>}</div>
       <div><MessageCircle size={19} /><span>{await home("contactWhatsApp")}</span>{whatsappValue ? <a href={`https://wa.me/${whatsappValue}`} rel="noreferrer" target="_blank">WhatsApp</a> : <small>{pending}</small>}</div>
-      <div><Send size={19} /><span>{await home("contactTelegram")}</span>{telegramHandle ? <a href={`https://t.me/${telegramHandle}`} rel="noreferrer" target="_blank">@{telegramHandle}</a> : <small>{pending}</small>}</div>
+      <div><Send size={19} /><span>{await home("contactTelegram")}</span>{telegramHandle ? <a href={telegramHref} rel="noreferrer" target="_blank">{telegramLabel}</a> : <small>{pending}</small>}</div>
       <div><MapPin size={19} /><span>{await home("contactAddress")}</span><small>{address || pending}</small></div>
     </div>
     {hours && <p className="contact-hours"><b>{localeLabel(locale)}</b> {hours}</p>}
@@ -118,7 +120,7 @@ async function PublicTeamList({ locale, copy, home }: { locale: (typeof routing.
   if (!members.length) {
     return <div className="team-placeholder-card">
       <div className="team-placeholder-image"><Image alt="Иллюстративное фото рабочего процесса" fill sizes="(max-width: 760px) 100vw, 42vw" src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1000&q=85" /></div>
-      <div><p className="eyebrow"><span />ATELIER</p><h2>{await home("teamRole")}</h2><p>{await home("teamBody")}</p><p className="demo-note">{await copy("comingSoon")}</p></div>
+      <div><p className="eyebrow"><span />ATELIER BLOOM&amp;CO</p><h2>{await home("teamRole")}</h2><p>{await home("teamBody")}</p><p className="demo-note">{await copy("comingSoon")}</p></div>
     </div>;
   }
   return <div className="public-team-grid">{members.map((member) => {

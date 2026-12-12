@@ -21,7 +21,7 @@ export default async function AdminSectionPage({
 
   return (
     <div className="admin-page">
-      <header className="admin-page-header"><div><p className="admin-eyebrow">УПРАВЛЕНИЕ ATELIER</p><h1>{content.title}</h1><p>{content.description}</p></div></header>
+      <header className="admin-page-header"><div><p className="admin-eyebrow">УПРАВЛЕНИЕ ATELIER BLOOM&CO</p><h1>{content.title}</h1><p>{content.description}</p></div></header>
       <section className="admin-panel admin-coming-soon"><span>✳</span><h2>Раздел подготовлен</h2><p>Подключим облачную базу, затем добавим формы управления и проверим права на реальных данных.</p></section>
     </div>
   );

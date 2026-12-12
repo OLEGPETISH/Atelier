@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/client";
+import { SITE_NAME } from "@/lib/brand";
 
 export default function SetPasswordPage() {
   const router = useRouter();
@@ -110,11 +111,11 @@ export default function SetPasswordPage() {
   return (
     <main className="login-screen">
       <div className="login-topline">
-        <Link className="login-brand" href="/ru"><span>A.</span> atelier</Link>
+        <Link className="login-brand" href="/ru"><span>A.</span> {SITE_NAME}</Link>
         <Link className="login-back" href="/admin/login"><ArrowLeft size={14} /> Ко входу</Link>
       </div>
       <div className="login-content">
-        <p className="admin-kicker"><span /> РАБОЧЕЕ ПРОСТРАНСТВО ATELIER</p>
+        <p className="admin-kicker"><span /> РАБОЧЕЕ ПРОСТРАНСТВО ATELIER BLOOM&amp;CO</p>
         <h1>Задайте<br />пароль.</h1>
         {!ready ? (
           <p className="login-description">Проверяем одноразовую ссылку…</p>
@@ -140,7 +141,7 @@ export default function SetPasswordPage() {
           </>
         )}
       </div>
-      <div className="login-bottom"><span>ATELIER · MADE WITH CARE</span><span>Доступ для команды ателье</span></div>
+      <div className="login-bottom"><span>ATELIER BLOOM&amp;CO · MADE WITH CARE</span><span>Доступ для команды ателье</span></div>
     </main>
   );
 }

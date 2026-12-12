@@ -35,7 +35,7 @@
 .admin-sidebar { min-height:100vh; padding:27px 17px 19px; background:#352b25; color:#f7f2ea; display:flex; flex-direction:column; }
 .admin-logo { display:flex; align-items:center; gap:7px; padding:0 12px 30px; color:#f7f2ea; }
 .admin-logo span { color:#c9a98a; font:29px Georgia,serif; letter-spacing:-5px; }
-.admin-logo b { font:italic 20px Georgia,serif; font-weight:400; }
+.admin-logo b { font:italic 16px Georgia,serif; font-weight:400; white-space:nowrap; }
 .admin-logo small { margin-left:auto; color:#a5978a; font-size:7px; letter-spacing:.18em; }
 .admin-nav-label { margin:0 11px 12px; color:#9b8a7b; font-size:8px; letter-spacing:.15em; }
 .admin-navigation { display:flex; flex-direction:column; gap:3px; }

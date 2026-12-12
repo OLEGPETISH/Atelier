@@ -45,7 +45,7 @@ export async function signIn(
     (profile.role !== "admin" && profile.role !== "editor")
   ) {
     await supabase.auth.signOut();
-    return { error: "Доступ не активирован. Обратитесь к администратору Atelier." };
+    return { error: "Доступ не активирован. Обратитесь к администратору Atelier Bloom&Co." };
   }
 
   redirect("/admin/dashboard");

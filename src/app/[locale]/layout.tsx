@@ -5,12 +5,13 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { SITE_NAME } from "@/lib/brand";
 import "../globals.css";
 
 const localizedMetadata = {
-  ru: { title: "Atelier — одежда с характером", description: "Ателье индивидуального пошива, ремонта и переделки одежды. Мастерство, которое чувствуется в деталях." },
-  ro: { title: "Atelier — haine cu personalitate", description: "Croitorie, reparații și transformări vestimentare, realizate cu grijă pentru detalii." },
-  en: { title: "Atelier — clothing with character", description: "Custom tailoring, garment alterations and redesign, made with care for every detail." },
+  ru: { title: "Atelier Bloom&Co — одежда с характером", description: "Ателье индивидуального пошива, ремонта и переделки одежды. Мастерство, которое чувствуется в деталях." },
+  ro: { title: "Atelier Bloom&Co — haine cu personalitate", description: "Croitorie, reparații și transformări vestimentare, realizate cu grijă pentru detalii." },
+  en: { title: "Atelier Bloom&Co — clothing with character", description: "Custom tailoring, garment alterations and redesign, made with care for every detail." },
 } as const;
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
@@ -18,10 +19,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const locale = routing.locales.find((item) => item === localeParam) ?? routing.defaultLocale;
   const copy = localizedMetadata[locale];
   return {
-    title: { default: copy.title, template: `%s | Atelier` },
+    title: { default: copy.title, template: `%s | ${SITE_NAME}` },
     description: copy.description,
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://atelier.workers.dev"),
-    openGraph: { type: "website", siteName: "Atelier", locale: locale === "ro" ? "ro_RO" : locale === "en" ? "en_US" : "ru_RU", title: copy.title, description: copy.description },
+    openGraph: { type: "website", siteName: SITE_NAME, locale: locale === "ro" ? "ro_RO" : locale === "en" ? "en_US" : "ru_RU", title: copy.title, description: copy.description },
   };
 }
 

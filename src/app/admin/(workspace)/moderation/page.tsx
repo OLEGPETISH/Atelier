@@ -78,7 +78,7 @@ async function ModerationContent({ searchParams }: PageProps<"/admin/moderation"
       description,
       category: russianName(category?.category_translations, category?.slug ?? "—"),
       member: russianName(member?.team_member_translations, "Не указан"),
-      editor: editor?.full_name || "Сотрудник Atelier",
+      editor: editor?.full_name || "Сотрудник Atelier Bloom&Co",
       images: workImages.map((image) => ({
         id: image.id,
         isCover: image.is_cover,

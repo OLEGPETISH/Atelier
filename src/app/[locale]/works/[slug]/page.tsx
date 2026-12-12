@@ -47,7 +47,7 @@ async function WorkDetailContent({
           </div>
         </div>
         {relatedWorks.length > 0 && <section className="related-works">
-          <div className="section-heading"><div><p className="eyebrow"><span />ATELIER</p><h2>{catalog("relatedTitle")}</h2></div><Link className="underlined-link" href="/works">{catalog("allWorks")}<ArrowUpRight size={15} /></Link></div>
+          <div className="section-heading"><div><p className="eyebrow"><span />ATELIER BLOOM&amp;CO</p><h2>{catalog("relatedTitle")}</h2></div><Link className="underlined-link" href="/works">{catalog("allWorks")}<ArrowUpRight size={15} /></Link></div>
           <div className="related-grid">{relatedWorks.map((item) => <Link className="gallery-card" href={`/works/${item.slug}`} key={item.id}><div className="gallery-image-wrap">{item.images[0] && <Image alt={item.title} fill sizes="(max-width: 760px) 100vw, 33vw" src={item.images[0]} />}</div><div className="work-card-caption"><div><h2>{item.title}</h2><span>{item.categoryName}</span></div></div></Link>)}</div>
         </section>}
       </main>
@@ -79,7 +79,7 @@ async function WorkDetailContent({
         </div>
       </div>
       <section className="related-works">
-        <div className="section-heading"><div><p className="eyebrow"><span />ATELIER</p><h2>{catalog("relatedTitle")}</h2></div><Link className="underlined-link" href="/works">{catalog("allWorks")}<ArrowUpRight size={15} /></Link></div>
+        <div className="section-heading"><div><p className="eyebrow"><span />ATELIER BLOOM&amp;CO</p><h2>{catalog("relatedTitle")}</h2></div><Link className="underlined-link" href="/works">{catalog("allWorks")}<ArrowUpRight size={15} /></Link></div>
         <div className="related-grid">
           {related.map((item) => (
             <Link className="gallery-card" href={`/works/${item.slug}`} key={item.slug}>
