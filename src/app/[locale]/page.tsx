@@ -88,7 +88,9 @@ export default async function HomePage({
           <h2>{t("introTitle")}</h2>
           <p className="body-copy">{t("introBody")}</p>
           <div className="atelier-facts">
-            <div><span className="fact-number">03</span><span>{t("since")}</span></div>
+            <Suspense fallback={<div><span className="fact-number">—</span><span>{t("since")}</span></div>}>
+              <HomeServiceCount label={t("since")} />
+            </Suspense>
             <div><span className="fact-symbol">✳</span><span>{t("craft")}</span></div>
           </div>
           <Link className="round-link" href="/team" aria-label={t("teamLink")}><ArrowUpRight size={20} /></Link>
@@ -160,6 +162,14 @@ async function HomeServiceCards({ locale, t }: { locale: string; t: Awaited<Retu
     return <Link className="service-card" href="/services" key={service.id}><div className="service-card-top"><span>{String(index + 1).padStart(2, "0")}</span><Icon size={21} strokeWidth={1.3} /></div><h3>{translation.title}</h3><p>{translation.description}</p><span className="service-arrow"><ArrowUpRight size={18} /></span></Link>;
   })}</div>;
   return <div className="service-grid">{services.map(({ key, text, icon: Icon, number }) => <Link className="service-card" href="/services" key={key}><div className="service-card-top"><span>{number}</span><Icon size={21} strokeWidth={1.3} /></div><h3>{t(key)}</h3><p>{t(text)}</p><span className="service-arrow"><ArrowUpRight size={18} /></span></Link>)}</div>;
+}
+
+async function HomeServiceCount({ label }: { label: string }) {
+  const supabase = await createClient();
+  const { count, error } = await supabase.from("services")
+    .select("id", { count: "exact", head: true })
+    .eq("is_active", true);
+  return <div><span className="fact-number">{error || count === null ? "—" : String(count).padStart(2, "0")}</span><span>{label}</span></div>;
 }
 
 async function HomeTeamFeature({ locale, t }: { locale: string; t: Awaited<ReturnType<typeof getTranslations>> }) {
