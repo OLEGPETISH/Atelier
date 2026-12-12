@@ -1,36 +1,122 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Atelier
 
-## Getting Started
+Мультиязычный сайт ателье Atelier: публичный каталог, страницы услуг и команды, контакты и закрытая административная панель. Проект рассчитан на использование через интернет: Next.js размещается на Vercel, данные и фотографии — в Supabase Cloud.
 
-First, run the development server:
+> В проекте реализованы локализованные публичные страницы, каталог работ, услуги, команда и контакты из Supabase, авторизация и защищённая админ-панель, черновики с фотографиями и модерация, а также управление категориями, услугами, мастерами, контактами и профилями доступа. Автоматический перевод включается после настройки Cloudflare Workers AI. Перед публикацией на новом окружении нужно применить миграцию `20261212000500_team_photos.sql` и установить production-переменные.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Технологии
+
+- Next.js App Router, React, TypeScript
+- Tailwind CSS 4, shadcn/ui и адаптивные стили
+- next-intl: русский (`ru`), румынский (`ro`) и английский (`en`)
+- Supabase: Auth, PostgreSQL, Row Level Security и Storage
+- Zod и React Hook Form для валидации и форм
+- Vercel и GitHub — планируемые production-платформы
+
+## Структура
+
+```text
+messages/                 переводы интерфейса ru, ro, en
+src/app/[locale]/         главная и локализованные страницы
+src/app/[locale]/works/   страницы отдельных работ
+src/app/admin/            вход и защищённый каркас панели управления
+src/app/admin/(workspace)/ управление работами, модерацией, категорями, услугами, командой, пользователями и контактами
+src/components/           общие элементы сайта, каталог и компоненты интерфейса
+src/i18n/                 маршрутизация и загрузка переводов
+src/lib/supabase/         браузерный, серверный и привилегированный клиенты
+supabase/migrations/      схема, RLS-политики и начальные категории/услуги
+src/lib/public/works.ts   чтение опубликованных работ с русским запасным переводом
+src/lib/translations/     серверная интеграция Cloudflare Workers AI
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Требования
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Node.js 20.9 или новее; в разработке используется Node.js 24.
+- npm.
+- Для облачной работы нужен проект Supabase.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Запуск в PowerShell
 
-## Learn More
+```powershell
+Set-Location "$env:USERPROFILE\Desktop\Atelier"
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Откройте [http://localhost:3000](http://localhost:3000). Корневой адрес перенаправляет на `/ru`. Примеры: `/ru/works`, `/ro/services`, `/en/works/linen-story`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Проверка проекта:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```powershell
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+## Supabase
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Проект Supabase Cloud `Atelier` уже создан в регионе West EU (Ireland), на бесплатном плане.
+2. Миграция `supabase/migrations/20261212000100_initial_schema.sql` уже применена. Проверены 14 таблиц с включённым RLS, 31 политика, оба bucket’а и по 9 переводов для категорий и услуг. Не запускайте этот SQL повторно: миграция не предназначена для повторного выполнения.
+3. Миграции `20261212000200_create_work_draft_rpc.sql`, `20261212000300_optional_work_translations.sql` и `20261212000400_work_submission_and_moderation.sql` применены в облачном проекте. Черновик требует только русский заголовок; другие переводы необязательны. Применяйте последующие миграции `20261212000500_team_photos.sql` и `20261212000600_admin_work_delete_and_freeform_master.sql` в Supabase SQL Editor по порядку. Новую базу создавайте применением всех миграций по порядку.
+4. Локальный `.env.local` игнорируется Git. Для нового окружения скопируйте `.env.example` в `.env.local` и заполните значения. Для публичного Cloudflare Worker пример переменных находится в `.dev.vars.example`; реальные секреты добавляйте через настройки аккаунта Cloudflare, а не в репозиторий.
+5. Публичная регистрация в Supabase Auth отключена, подтверждение email включено. Первый аккаунт имеет активный профиль `admin` и уже использует админ-панель по адресу `/admin/login`.
+6. Для следующего сотрудника создайте приглашение в Supabase Auth. Триггер создаст профиль в роли `editor` и оставит его неактивным. Для первого администратора в новом окружении используйте SQL Editor:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```sql
+   update public.profiles
+   set role = 'admin', is_active = true
+   where id = 'UUID-ПОЛЬЗОВАТЕЛЯ';
+   ```
+
+   Используйте UUID пользователя из Supabase Auth. Не вставляйте в SQL Editor секретные ключи.
+
+7. `SUPABASE_SECRET_KEY` нужен серверной части списка/приглашения пользователей. Добавьте его в Vercel Environment Variables как серверный secret, без `NEXT_PUBLIC_`. Этот ключ никогда не должен попадать в клиентский код или GitHub.
+
+### Автоматический перевод работ
+
+Для машинного перевода используется Cloudflare Workers AI с моделью `@cf/meta/m2m100-1.2b`. Модель поддерживает русский, румынский и английский; в бесплатном Workers Free доступно до 10 000 нейронов в день. По достижении дневного лимита Cloudflare отклоняет дальнейшие AI-запросы до сброса квоты, автоматически на платный план аккаунт не переводится. Бесплатный уровень может быть изменён поставщиком в будущем. [Текущие лимиты Workers AI](https://developers.cloudflare.com/workers-ai/platform/pricing/), [описание модели](https://developers.cloudflare.com/workers-ai/models/m2m100-1.2b/).
+
+Создайте API Token Cloudflare только с разрешением **Workers AI: Read** для своего аккаунта и скопируйте Account ID. Для локальной разработки добавьте их в `.env.local` как `CLOUDFLARE_ACCOUNT_ID` и `CLOUDFLARE_API_TOKEN`. Для production добавьте эти серверные значения в секреты/переменные окружения выбранного хостинга; не используйте префикс `NEXT_PUBLIC_` и не публикуйте токен. Код запускает перевод при сохранении работы, категории, услуги или мастера и сохраняет RU/RO/EN в Supabase. Публичные просмотры повторно квоту не расходуют. Если перевод не сработал или квота исчерпана, исходный русский текст сохраняется.
+
+### Восстановление пароля
+
+В `.env.example` оставлен режим ссылок (`ATELIER_RECOVERY_METHOD=link`) как начальное значение. В проекте Supabase Atelier включён собственный SMTP, а локальное окружение переключено на кодовый режим. Ранее ссылки восстановления открывались как истёкшие; кодовый шаблон не содержит `{{ .ConfirmationURL }}`.
+
+1. В Supabase откройте **Authentication → SMTP Settings** и настройте собственный SMTP. Встроенная рассылка предназначена для проб и имеет ограничения на адресатов.
+2. Откройте **Authentication → Email Templates → Reset password**. Замените тело письма на текст с `{{ .Token }}` и удалите ссылку `{{ .ConfirmationURL }}`. Например:
+
+   ```html
+   <p>Введите этот код на странице Atelier для настройки пароля:</p>
+   <p style="font-size: 28px; font-weight: bold; letter-spacing: 8px;">{{ .Token }}</p>
+   <p>Если вы не запрашивали настройку пароля, проигнорируйте это письмо.</p>
+   ```
+
+3. В новом окружении после сохранения шаблона установите `ATELIER_RECOVERY_METHOD=otp` в `.env.local` и перезапустите `npm run dev`. В текущем локальном `.env.local` эта переменная уже установлена. В Vercel добавьте её после публикации.
+4. Сотрудник запрашивает письмо на `/admin/forgot-password`, вводит восьмизначный код и задаёт новый пароль. Код проверяется через Supabase Auth как тип `recovery`; затем пароль меняется в подтверждённой сессии.
+
+Не включайте режим `otp`, пока шаблон Supabase не отправляет `{{ .Token }}`: письмо со ссылкой не содержит кода, который ожидает форма. Gmail SMTP сейчас активен для начальной настройки; Supabase предупреждает, что личные почтовые серверы могут хуже доставлять транзакционные письма. Для коммерческой эксплуатации предпочтителен SMTP-провайдер транзакционных писем и подтверждённый домен отправителя.
+
+### Миграции
+
+После первоначальной схемы применяйте новые файлы из `supabase/migrations/` строго по порядку имени. Например, `20261212000200_create_work_draft_rpc.sql` добавляет атомарную операцию создания черновика. Запускайте миграцию один раз в Supabase SQL Editor либо через Supabase CLI; повторный запуск возможен только если миграция использует `create or replace`/`if not exists`.
+
+Файл `.env.local` игнорируется Git. Не добавляйте в Git URL с секретными ключами, пароли или реальные контакты.
+
+## Модель модерации
+
+У работы есть неизменяемый идентификатор и отдельные версии. Сотрудник сохраняет новую версию как черновик и отправляет её на проверку. Предыдущая одобренная версия остаётся публичной до принятия новой. Решения администратора и комментарии сохраняются в `work_reviews`.
+
+Черновые фото загружаются в закрытый bucket `atelier-drafts` из формы работы. Администратор видит подписанные временные ссылки; при одобрении изображения копируются в `atelier-published`, история решения и публичная версия сохраняются атомарно. Размер файла ограничен 8 МБ, разрешены JPEG, PNG, WebP и AVIF. Автоматический перевод работает через Cloudflare Workers AI после добавления Account ID и API Token в серверное окружение.
+
+## Публикация через Vercel
+
+Публикацию выполняет владелец проекта после загрузки репозитория на GitHub:
+
+1. Импортируйте репозиторий в Vercel как Next.js-проект.
+2. Для Production, Preview и Development задайте `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `NEXT_PUBLIC_SITE_URL` и `ATELIER_RECOVERY_METHOD`. Для автоматического перевода добавьте серверные переменные `CLOUDFLARE_ACCOUNT_ID` и `CLOUDFLARE_API_TOKEN`.
+3. Для Production установите `NEXT_PUBLIC_SITE_URL` равным реальному HTTPS-домену. Добавьте этот URL в Supabase **Authentication → URL Configuration → Redirect URLs** (включая `https://ваш-домен/**`) и проверьте ссылку приглашения/восстановления пароля.
+4. В Supabase SQL Editor по очереди примените ещё не применённые миграции `20261212000500_team_photos.sql` и `20261212000600_admin_work_delete_and_freeform_master.sql`. Миграция `006` добавляет ввод имени мастера текстом и безопасное удаление работ администратором. Для совершенно новой базы запускайте все миграции строго по порядку.
+5. Нажмите Deploy. После публикации проверьте `/ru`, `/ro`, `/en`, `/admin/login`, `/robots.txt`, `/sitemap.xml`, загрузку фото и письмо приглашения.
+
+Node.js/OpenNext-адаптер Cloudflare Workers настроен как дополнительный вариант бесплатного размещения: `npm run preview:cloudflare` собирает и запускает локальную production-сборку в Workers runtime, `npm run deploy:cloudflare` публикует её после входа в Wrangler. В проекте использованы стандартные Node Next.js и Supabase API; в Workers preview проверены публичные языковые страницы и экран входа. OpenNext предупреждает, что поддержка Next.js `proxy.ts` в Workers экспериментальна, а Windows не является рекомендуемой платформой сборки; для деплоя Cloudflare используйте Linux/WSL и сначала проверьте Preview.
+
+Бесплатные планы не обеспечивают постоянную доступность базы: Supabase Free может приостанавливать проекты после периода низкой активности и не включает скачиваемые резервные копии. Для коммерческого использования также проверьте условия хостинга, квоты и бюджет. Vercel Hobby ограничен личным/некоммерческим использованием, поэтому коммерческий сайт должен размещаться на подходящем платном тарифе либо на платформе, чьи условия допускают бизнес-сайт. [Условия Vercel Hobby](https://vercel.com/docs/plans/hobby), [пауза неактивного Supabase Free](https://supabase.com/docs/guides/platform/free-project-pausing), [лимиты Workers Free](https://developers.cloudflare.com/workers/platform/limits/).
